@@ -89,11 +89,12 @@ Install libtam first; if its prefix is outside pkg-config's default path:
 
     make
     make test
+    make install
+
+Plain make install targets ~/.local and needs no root; make uninstall uses
+the same prefix. For a system install, pass an explicit prefix (needs root):
+
     sudo make install PREFIX=/usr/local
-
-Development install for your user (make uninstall with the same PREFIX):
-
-    make install PREFIX=$HOME/.local
 
 Or name the libtam prefix without pkg-config:
 

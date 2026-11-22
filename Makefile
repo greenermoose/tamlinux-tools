@@ -1,6 +1,8 @@
 CC ?= gcc
 CFLAGS ?= -O2 -Wall -Wextra -Wpedantic
-PREFIX ?= /usr/local
+# Development installs default to $(HOME)/.local so they need no root;
+# /usr/local is retired on Tamlinux. An explicit PREFIX still wins.
+PREFIX ?= $(HOME)/.local
 
 # tam-file-select uses libtam's desktop portal, the separate static library
 # libtam-portal (libtam 0.6.0 or later), found with
