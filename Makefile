@@ -1,5 +1,8 @@
 CC ?= gcc
 CFLAGS ?= -O2 -Wall -Wextra -Wpedantic
+# libtam 0.15.0 and later set no feature macros; these sources use GNU
+# and POSIX.1-2008 interfaces.
+override CFLAGS += -D_GNU_SOURCE
 # Development installs default to $(HOME)/.local so they need no root;
 # /usr/local is retired on Tamlinux. An explicit PREFIX still wins.
 PREFIX ?= $(HOME)/.local
