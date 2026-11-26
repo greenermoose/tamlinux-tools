@@ -14,7 +14,7 @@
 #include <time.h>
 #include <unistd.h>
 
-#define VERSION "0.1.0"
+#define VERSION "0.1.1"
 #define LIMIT (16U * 1024U * 1024U)
 
 static char *join(const char *a, const char *b) {
@@ -196,10 +196,13 @@ int main(int argc, char **argv) {
         combined = tam_str_cat_len(combined, after, afterlen);
         if (after[afterlen-1] != '\n') combined = tam_str_cat(combined, "\n");
         size_t length = tam_str_len(combined);
-        int ok = length <= LIMIT && tam_fs_write_atomic(path, combined, length, 0600);
+        /* The journal is read without following links, so it is replaced the
+         * same way. */
+        int ok = length <= LIMIT &&
+                 tam_fs_write_atomic(path, combined, length, TAM_FS_REPLACE_LINK, 0600) >= 0;
         tam_str_free(combined);
         if (!ok) goto failed;
-    } else if (!tam_fs_write_atomic(path, after, afterlen, 0600)) goto failed;
+    } else if (tam_fs_write_atomic(path, after, afterlen, TAM_FS_REPLACE_LINK, 0600) < 0) goto failed;
     result = 0; keep = 0;
     puts(add ? "Note saved." : "Journal saved.");
     goto out;

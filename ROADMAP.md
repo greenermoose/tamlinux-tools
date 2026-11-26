@@ -8,7 +8,7 @@ may also report their own version with `--version`.
 
 - **`tam-file-select`:** native desktop file chooser delegating to the
   XDG Desktop Portal through `libtam-portal`.
-- **`tam-journal` (0.1.0):** plain-text daily journal in Micro with
+- **`tam-journal` (0.1.1):** plain-text daily journal in Micro with
   private drafts, per-day locks, and atomic replacement
   (`docs/plans/plain-text-journal.md`).
 

@@ -1,0 +1,32 @@
+W6 LIBTAM 0.10.0 (TAM-JOURNAL 0.1.1)
+
+Date: 2026-11-26
+AI harness: Claude Code 2.1.332
+AI model: claude-opus-5-5
+
+
+GUIDANCE
+
+  Fred: "do 0.10.0" (libtam's 0.7 refactor, P1 0.10.0: fix the core
+  semantics and migrate every caller in the same slice).
+
+
+DONE
+
+  - tam-journal builds against libtam 0.10.0. Its journal writes pass
+    TAM_FS_REPLACE_LINK, so they replace the path as before: the
+    journal is read without following links, and is written the same
+    way.
+  - The Makefile requires libtam 0.10.0 for both programs.
+  - make test passes.
+
+
+FAILED
+
+  - Nothing.
+
+
+HANDOFF
+
+  - tam-journal still has its own lock and directory sync; libtam's
+    tam_fs_lock and tam_fs_sync_dir can replace them (libtam R2).
