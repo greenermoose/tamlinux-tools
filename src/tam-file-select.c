@@ -26,10 +26,8 @@
 #define EXIT_CHOOSER_FAILED 2
 
 int main(int argc, char *argv[]) {
-    if (tam_install_pending(NULL)) {
-        fputs("Tamlinux has an interrupted update pending; finish recovery from the console.\n", stderr);
+    if (tam_install_guard("tam-file-select") != 0)
         return EXIT_CHOOSER_FAILED;
-    }
     tam_portal_file_options_t options;
     memset(&options, 0, sizeof(options));
     options.title = "Select file";

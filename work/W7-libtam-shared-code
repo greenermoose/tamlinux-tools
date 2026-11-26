@@ -1,0 +1,33 @@
+W7 ONTO LIBTAM'S SHARED CODE (TAM-JOURNAL 0.1.2)
+
+Date: 2026-11-26
+AI harness: Claude Code 2.1.332
+AI model: claude-opus-5-5
+Continues: W6
+
+
+GUIDANCE
+
+  Fred: "Move each program onto the shared code."
+
+
+DONE
+
+  - tam-journal: tam_path_join, tam_utf8_valid plus a NUL check,
+    tam_write_all for the draft, tam_run_foreground for Micro (Ctrl+C
+    reaches only Micro), tam_install_guard after argument parsing (a
+    failed check is reported as such).
+  - tam-file-select: tam_install_guard, exit code 2 kept.
+  - Kept on purpose: the journal's hardened lock, no-follow reader and
+    directory syncs, which do more than tam_fs_lock or tam_fs_read.
+  - Requires libtam 0.11.0. make test passes.
+
+
+FAILED
+
+  - Nothing.
+
+
+HANDOFF
+
+  - Nothing pending.

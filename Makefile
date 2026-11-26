@@ -16,12 +16,12 @@ DBUS_LIBS   := $(shell $(PKG_CONFIG) --libs dbus-1 2>/dev/null)
 ifdef LIBTAM_PREFIX
 LIBTAM_CFLAGS := -I$(LIBTAM_PREFIX)/include $(DBUS_CFLAGS)
 LIBTAM_LIBS   := -L$(LIBTAM_PREFIX)/lib -ltam-portal -ltam $(DBUS_LIBS)
-LIBTAM_ERROR  := $(if $(and $(wildcard $(LIBTAM_PREFIX)/include/tam_portal.h),$(shell grep -s -l tam_fd_read_all $(LIBTAM_PREFIX)/include/tam.h)),,LIBTAM_PREFIX=$(LIBTAM_PREFIX) has no include/tam_portal.h and libtam 0.10.0 or later)
+LIBTAM_ERROR  := $(if $(and $(wildcard $(LIBTAM_PREFIX)/include/tam_portal.h),$(shell grep -s -l tam_install_guard $(LIBTAM_PREFIX)/include/tam.h)),,LIBTAM_PREFIX=$(LIBTAM_PREFIX) has no include/tam_portal.h and libtam 0.11.0 or later)
 else
-LIBTAM_FOUND  := $(shell $(PKG_CONFIG) --atleast-version=0.10.0 libtam-portal 2>/dev/null && echo yes)
+LIBTAM_FOUND  := $(shell $(PKG_CONFIG) --atleast-version=0.11.0 libtam-portal 2>/dev/null && echo yes)
 LIBTAM_CFLAGS := $(if $(LIBTAM_FOUND),$(shell $(PKG_CONFIG) --cflags libtam-portal))
 LIBTAM_LIBS   := $(if $(LIBTAM_FOUND),$(shell $(PKG_CONFIG) --libs libtam-portal))
-LIBTAM_ERROR  := $(if $(LIBTAM_FOUND),,$(PKG_CONFIG) cannot find libtam-portal (libtam 0.10.0 or later))
+LIBTAM_ERROR  := $(if $(LIBTAM_FOUND),,$(PKG_CONFIG) cannot find libtam-portal (libtam 0.11.0 or later))
 endif
 
 INCLUDES = $(LIBTAM_CFLAGS)
@@ -31,12 +31,12 @@ LIBS = $(LIBTAM_LIBS)
 ifdef LIBTAM_PREFIX
 CORE_CFLAGS := -I$(LIBTAM_PREFIX)/include
 CORE_LIBS   := -L$(LIBTAM_PREFIX)/lib -ltam
-CORE_ERROR  := $(if $(shell grep -s -l tam_fd_read_all $(LIBTAM_PREFIX)/include/tam.h),,LIBTAM_PREFIX=$(LIBTAM_PREFIX) has no libtam 0.10.0 or later include/tam.h)
+CORE_ERROR  := $(if $(shell grep -s -l tam_install_guard $(LIBTAM_PREFIX)/include/tam.h),,LIBTAM_PREFIX=$(LIBTAM_PREFIX) has no libtam 0.11.0 or later include/tam.h)
 else
-CORE_FOUND  := $(shell $(PKG_CONFIG) --atleast-version=0.10.0 libtam 2>/dev/null && echo yes)
+CORE_FOUND  := $(shell $(PKG_CONFIG) --atleast-version=0.11.0 libtam 2>/dev/null && echo yes)
 CORE_CFLAGS := $(if $(CORE_FOUND),$(shell $(PKG_CONFIG) --cflags libtam))
 CORE_LIBS   := $(if $(CORE_FOUND),$(shell $(PKG_CONFIG) --libs libtam))
-CORE_ERROR  := $(if $(CORE_FOUND),,$(PKG_CONFIG) cannot find libtam 0.10.0 or later)
+CORE_ERROR  := $(if $(CORE_FOUND),,$(PKG_CONFIG) cannot find libtam 0.11.0 or later)
 endif
 
 LIBTAM_DIR := $(if $(LIBTAM_PREFIX),$(LIBTAM_PREFIX)/lib,$(shell $(PKG_CONFIG) --variable=libdir libtam 2>/dev/null))
@@ -71,7 +71,7 @@ test-journal: bin/tam-journal
 core-check:
 ifneq ($(CORE_ERROR),)
 	@printf '%s\n' 'tamlinux-tools: cannot build tam-journal: $(CORE_ERROR).' \
-		'  Install libtam 0.10.0 or later first:   make -C <libtam checkout> install PREFIX=<prefix>' \
+		'  Install libtam 0.11.0 or later first:   make -C <libtam checkout> install PREFIX=<prefix>' \
 		'  then let pkg-config see it:   export PKG_CONFIG_PATH=<prefix>/lib/pkgconfig' >&2
 	@exit 1
 endif
@@ -80,7 +80,7 @@ endif
 libtam-check:
 ifneq ($(LIBTAM_ERROR),)
 	@printf '%s\n' 'tamlinux-tools: cannot build: $(LIBTAM_ERROR).' \
-		'  Install libtam 0.10.0 or later first:   make -C <libtam checkout> install PREFIX=<prefix>' \
+		'  Install libtam 0.11.0 or later first:   make -C <libtam checkout> install PREFIX=<prefix>' \
 		'  then let pkg-config see it:   export PKG_CONFIG_PATH=<prefix>/lib/pkgconfig' \
 		'  or name the prefix:   make LIBTAM_PREFIX=<prefix>' >&2
 	@exit 1

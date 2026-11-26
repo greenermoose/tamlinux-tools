@@ -3,6 +3,7 @@
  * Plain text daily journals. Micro edits durable drafts; commits are atomic.
  */
 #include <tam.h>
+#include <tam_uni.h>
 #include <errno.h>
 #include <fcntl.h>
 #include <limits.h>
@@ -14,17 +15,11 @@
 #include <time.h>
 #include <unistd.h>
 
-#define VERSION "0.1.1"
+#define VERSION "0.1.2"
 #define LIMIT (16U * 1024U * 1024U)
 
 static char *join(const char *a, const char *b) {
-    tam_str_t s = tam_str_new(a);
-    if (s) s = tam_str_cat(s, "/");
-    if (s) s = tam_str_cat(s, b);
-    if (!s) return NULL;
-    char *result = strdup(s);
-    tam_str_free(s);
-    return result;
+    return tam_path_join(a, b);
 }
 
 static int private_dir(const char *path) {
@@ -49,22 +44,8 @@ static int valid_date(const char *s) {
 }
 
 static int utf8(const unsigned char *s, size_t n) {
-    for (size_t i = 0; i < n;) {
-        unsigned c = s[i++];
-        if (!c) return 0;
-        if (c < 128) continue;
-        unsigned count, lo = 0x80, hi = 0xbf;
-        if (c >= 0xc2 && c <= 0xdf) count = 1;
-        else if (c >= 0xe0 && c <= 0xef) {
-            count = 2; if (c == 0xe0) lo = 0xa0; if (c == 0xed) hi = 0x9f;
-        } else if (c >= 0xf0 && c <= 0xf4) {
-            count = 3; if (c == 0xf0) lo = 0x90; if (c == 0xf4) hi = 0x8f;
-        } else return 0;
-        if (n-i < count || s[i] < lo || s[i] > hi) return 0;
-        ++i;
-        while (--count) { if (s[i] < 0x80 || s[i] > 0xbf) return 0; ++i; }
-    }
-    return 1;
+    /* Valid UTF-8 with no NUL bytes. */
+    return memchr(s, 0, n) == NULL && tam_utf8_valid((const char *)s, n);
 }
 
 static char *read_text(const char *path, size_t *length, int missing_ok) {
@@ -112,12 +93,11 @@ static int lock_day(const char *root, const char *day) {
 }
 
 static int editor(const char *path) {
-    pid_t pid = fork();
-    if (pid < 0) return -1;
-    if (!pid) { execlp("micro", "micro", path, (char *)NULL); _exit(127); }
-    int result;
-    while (waitpid(pid, &result, 0) < 0) if (errno != EINTR) return -1;
-    return WIFEXITED(result) ? WEXITSTATUS(result) : -1;
+    /* Ctrl+C in Micro reaches only Micro. */
+    const char *argv[] = {"micro", path, NULL};
+    int code = -1;
+    if (tam_run_foreground(argv, &code) < 0) return -1;
+    return code;
 }
 
 static int blank(const char *s, size_t n) {
@@ -146,9 +126,7 @@ int main(int argc, char **argv) {
             memcpy(day, argv[++i], sizeof day); have_date = 1;
         } else { usage(stderr); return 2; }
     }
-    if (tam_install_pending(NULL)) {
-        fputs("tam-journal: Tamlinux has an interrupted update pending; finish recovery first.\n", stderr); return 1;
-    }
+    if (tam_install_guard("tam-journal") != 0) return 1;
     umask(077);
     const char *configured = getenv("TAM_JOURNAL_DIR"), *home = getenv("HOME");
     char *root = configured && *configured ? strdup(configured) : home && *home ? join(home, "Journal") : NULL;
@@ -167,13 +145,7 @@ int main(int argc, char **argv) {
     draft = join(draftdir, draftname);
     if (!draft || (draftfd = mkstemp(draft)) < 0) goto failed;
     if (fcntl(draftfd, F_SETFD, FD_CLOEXEC) || fchmod(draftfd, 0600)) goto failed;
-    size_t written = 0;
-    while (written < beforelen) {
-        ssize_t n = write(draftfd, before+written, beforelen-written);
-        if (n < 0 && errno == EINTR) continue;
-        if (n <= 0) goto failed;
-        written += (size_t)n;
-    }
+    if (tam_write_all(draftfd, before, beforelen) < 0) goto failed;
     if (fsync(draftfd) || fsync(draftsfd) || fsync(rootfd)) goto failed;
     close(draftfd); draftfd = -1; keep = 1;
     if (editor(draft) != 0) { fputs("tam-journal: Micro did not finish successfully.\n", stderr); goto out; }
