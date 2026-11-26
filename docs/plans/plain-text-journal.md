@@ -3,7 +3,7 @@
 Status: Implement the approved daily-file and Micro interface; source checks
 are separate from packaged/physical acceptance.
 
-`tam-journal [add] [--date YYYY-MM-DD]` is a standalone C11/libtam tool.
+`tam-journal [add] [--date YYYY-MM-DD]` is a standalone C17/libtam tool.
 With no subcommand it edits today's journal; `add` starts a blank note.
 `--date` selects the destination day. Resolve the default day and timestamp
 once at capture start. Use `TAM_JOURNAL_DIR`, default `$HOME/Journal`, and
