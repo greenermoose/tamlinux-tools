@@ -66,7 +66,7 @@ bin/tam-file-select: src/tam-file-select.c bin/.config $(CORE_ARCHIVE) $(PORTAL_
 	$(CC) $(CFLAGS) $(INCLUDES) $< $(LIBS) -o $@
 
 bin/tam-journal: src/tam-journal.c bin/.config $(CORE_ARCHIVE) | bin core-check
-	$(CC) $(CFLAGS) -std=c11 -g $(CORE_CFLAGS) $< $(CORE_LIBS) -o $@
+	$(CC) $(CFLAGS) -std=c17 -g $(CORE_CFLAGS) $< $(CORE_LIBS) -o $@
 
 test-journal: bin/tam-journal
 	python3 -B tests/journal/test_journal.py
