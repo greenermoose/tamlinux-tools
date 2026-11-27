@@ -42,5 +42,6 @@ KEEPING PLANS CURRENT
 
 IN THIS REPOSITORY
 
-  No P-numbered plans yet. The design note for tam-journal lives at
-  docs/plans/plain-text-journal.md.
+  P1-core-utilities.md  0.1.0 to 0.1.2: tam-file-select, tam-journal,
+                        and retirement of tam-bundle (detailed journal
+                        design note at docs/plans/plain-text-journal.md)
