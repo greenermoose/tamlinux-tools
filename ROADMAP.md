@@ -3,7 +3,7 @@
 `tamlinux-tools` holds small, standalone C17 utilities statically linked
 against `libtam` (`tam-file-select` and `tam-journal`).
 
-- **Current version:** `0.1.2` (branch `dev`)
+- **Current version:** `0.1.3` (branch `dev`)
 - **Progress:** All 1 phase done (in maintenance; no queued work)
 - **Versioning:** `VERSION` tracks the suite version; individual tools
   may also report their own version with `--version`.

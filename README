@@ -50,7 +50,7 @@ TOOLS
 
   Command: tam-journal
   Description: Plain-text daily journal in Micro
-  Dependencies: Static libtam 0.8.0 or later
+  Dependencies: Static libtam 0.20.7 or later
 
 Source installs place tam-file-select and tam-journal on PATH. Product flows
 that call tam-file-select include share (tam-menu-share) and theme branding
@@ -81,7 +81,7 @@ picked, 2 if the chooser failed to open.
 
 BUILDING AND INSTALLATION
 
-Links statically against an installed libtam 0.8.0 or later. tam-file-select
+Links statically against an installed libtam 0.20.7 or later. tam-file-select
 uses the portal library via pkg-config libtam-portal (adds libtam and D-Bus).
 Install libtam first; if its prefix is outside pkg-config's default path:
 
