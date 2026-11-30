@@ -109,6 +109,7 @@ WHERE THINGS ARE
   src/             C sources for tam-file-select and tam-journal
   man/             manual pages (tam-journal.1)
   tests/           automated tests run by make test
+  playpen/         interactive demos and sample inputs for playing with tamlinux-tools
   arch/            architecture notes
   bugs/            defect records (B1, B2, ...)
   ideas/           ideas from other projects
