@@ -1,50 +1,10 @@
 WHATNOW
 
-What tamlinux-tools is doing now and what comes next. Read this first;
-revise it at the end of every session (work/README-work).
-
-Updated: 2026-11-30, with the libtam 0.20.7 upgrade (libtam work/W36)
-
-
 STATE
 
-  0.1.3 on dev: built and tested against libtam 0.20.7, which is
-  now the floor (libtam work/W36).
-
-  Version 0.1.2 on branch dev. Follows the tam-idol 1.3.0 standard (W8).
-  Standalone Tamlinux utilities in C linked statically against libtam
-  0.8.0 or later.
-
-  - tam-journal 0.1.0 (src/tam-journal.c): daily plain-text journal in
-    Micro (docs/plans/plain-text-journal.md).
-  - tam-file-select (src/tam-file-select.c): file chooser through the
-    desktop portal (libtam-portal).
-
-  tam-bundle has been retired; both remaining tools use
-  tam_install_pending() from libtam 0.8.0. Pre-2026-11-17 session
-  records live in work/history/.
-
-  W5 defaulted make install to ~/.local: plain make install needs no
-  root, and an explicit PREFIX still wins.
-
+  Retired on 2026-12-01. tam-file-select and tam-journal moved to
+  tam-stem/src/commands/. Ready to archive on GitHub.
 
 NEXT
 
-  No tools work is queued here. Work in this repository comes from
-  Tamlinux candidates on Fred's word.
-
-
-WAITING FOR FRED
-
-  - Which Tamlinux candidate carries the next tools change.
-
-
-WATCH OUT
-
-  - Every code change bumps VERSION (and the affected tool's version,
-    where it has one) in the same commit. A Makefile-only install-location
-    change does not bump VERSION: no tool code changed.
-  - make test runs tests/journal/test_journal.py, tests/run_tests.sh,
-    and tests/man.sh.
-  - Plain make install targets ~/.local; system installs need an explicit
-    PREFIX and root.
+  None. Do not add new work here.
